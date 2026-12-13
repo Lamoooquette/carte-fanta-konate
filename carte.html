@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<!-- =============================================================
+     LA CARTE À SCANNER
+     C'est la page qui s'ouvre quand ta mère touche l'icône de
+     l'appli sur son téléphone. Elle montre le QR code ; la personne
+     en face le scanne et tombe sur la page d'infos (index.html).
+     Même style que la page de ton père (couleurs, police, logo).
+     ============================================================= -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ma carte · Fanta BATHILY épse KONATÉ</title>
+<meta name="theme-color" content="#FAFAFA">
+<meta name="color-scheme" content="light">
+
+<!-- Pour installer la carte comme une appli -->
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BSTP-CI">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Mêmes couleurs que la page de ton père */
+:root{
+  --bg:#FAFAFA;--ink:#0B0C0F;--muted:#8A8F99;--faint:#C9CCD3;--soft:#F0F1F3;--line:#E6E7EA;
+  --blue:#1E33C2;--orange:#E2650B;--green:#3F9A47;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:400 16px/1.5 "Geist","Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased;
+  min-height:100svh;display:flex;flex-direction:column;align-items:center;
+  padding:calc(env(safe-area-inset-top,0px) + 76px) 20px calc(env(safe-area-inset-bottom,0px) + 24px);text-align:center;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+
+/* ---------- barre pilule du haut (comme chez ton père) ---------- */
+.bar{position:fixed;z-index:20;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 12px);max-width:560px;margin:0 auto;
+  display:flex;align-items:center;gap:8px;padding:7px 7px 7px 14px;border-radius:999px;background:color-mix(in srgb,var(--bg) 82%,transparent);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);animation:drop .9s var(--ease) .1s both}
+.bar .mk{display:flex;align-items:center;gap:8px;font-weight:500;font-size:.88rem;letter-spacing:-.01em;margin-right:auto}
+.bar .mk img{width:30px;height:auto;display:block}
+.pill{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px 0 5px;border-radius:999px;font-size:.82rem;font-weight:500;white-space:nowrap;border:0;cursor:pointer;font-family:inherit}
+.pill.dark{background:var(--ink);color:var(--bg)}
+.pill.dark .dot{width:26px;height:26px;border-radius:50%;background:var(--bg);color:var(--ink);display:grid;place-items:center}
+.pill.dark .dot svg{width:14px;height:14px}
+.pill.lite{background:var(--soft);color:var(--ink);padding:0 14px}
+@keyframes drop{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+
+/* ---------- nom et statut ---------- */
+.intro{max-width:560px;animation:rise 1s var(--ease) .2s both}
+h1{margin:12px 0 0;font-weight:500;font-size:clamp(2rem,9vw,3.4rem);line-height:1;letter-spacing:-.045em}
+.sub{margin:10px auto 0;max-width:420px;font-size:clamp(.95rem,3.9vw,1.15rem);letter-spacing:-.02em;line-height:1.35}
+.also{margin:6px 0 0;font-size:.85rem;color:var(--muted)}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+
+/* ---------- le QR code ---------- */
+.zone{position:relative;margin:auto 0;padding:34px 0 10px;width:min(80vw,330px);animation:rise 1.1s var(--ease) .45s both}
+/* halo coloré qui tourne derrière (couleurs du logo BSTP) */
+.halo{position:absolute;left:50%;top:50%;width:135%;aspect-ratio:1;transform:translate(-50%,-48%);pointer-events:none}
+.halo i{position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(from 0deg,var(--blue),#7F8CFF,var(--orange),#F7B77A,var(--green),#9ED6A4,var(--blue));
+  -webkit-mask:radial-gradient(closest-side,transparent 60%,#000 65%,#000 71%,transparent 76%);mask:radial-gradient(closest-side,transparent 60%,#000 65%,#000 71%,transparent 76%);
+  filter:blur(16px);opacity:.45;animation:spin 24s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+.qr{position:relative;z-index:2;background:#fff;border-radius:28px;padding:16px;
+  box-shadow:0 0 0 1px var(--line),0 24px 50px -18px rgba(30,51,194,.35),0 10px 24px -12px rgba(11,12,15,.25)}
+.qr svg{display:block;width:100%;height:auto;border-radius:12px}
+.consigne{margin:22px 0 0;font-size:.95rem;color:var(--muted)}
+.consigne b{color:var(--ink);font-weight:500}
+
+/* ---------- boutons du bas ---------- */
+.actions{display:flex;gap:8px;margin-top:22px;width:100%;max-width:420px;animation:rise 1s var(--ease) .7s both}
+.btn{flex:1;display:flex;align-items:center;justify-content:space-between;gap:10px;height:54px;padding:0 7px 0 20px;border-radius:999px;font:500 .95rem "Geist",system-ui,sans-serif;letter-spacing:-.01em;border:0;cursor:pointer}
+.btn.dark{background:var(--ink);color:var(--bg)}
+.btn.lite{background:var(--soft);color:var(--ink)}
+.btn .dot{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none}
+.btn.dark .dot{background:var(--bg);color:var(--ink)}
+.btn.lite .dot{background:var(--bg);color:var(--ink)}
+.btn .dot svg{width:17px;height:17px}
+
+/* Explication pour installer l'appli (cachée quand elle est installée) */
+.astuce{margin:22px auto 0;max-width:360px;font-size:.78rem;color:var(--muted);line-height:1.5}
+@media (display-mode: standalone){.astuce{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important}}
+</style>
+</head>
+<body>
+
+<nav class="bar" aria-label="Raccourcis">
+  <span class="mk"><img src="logo-bstp.png" alt="" width="30" height="19">BSTP-CI</span>
+  <a class="pill lite" href="./">Ma page</a>
+  <button class="pill dark" id="partagerHaut" type="button"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg></span>Partager</button>
+</nav>
+
+<header class="intro">
+  <h1>Fanta BATHILY<br>épse KONATÉ</h1>
+  <p class="sub">Responsable du Centre de Perfectionnement et de Labellisation Multisectoriel de Djigbê</p>
+  <p class="also">BSTP-Côte d'Ivoire</p>
+</header>
+
+<div class="zone">
+  <div class="halo" aria-hidden="true"><i></i></div>
+  <!-- Le QR code est dessiné ici par le script en bas -->
+  <div class="qr" id="qr" role="img" aria-label="QR code vers mes coordonnées"></div>
+</div>
+<p class="consigne"><b>Scannez</b> pour enregistrer mes coordonnées</p>
+
+<div class="actions">
+  <button class="btn lite" id="partager" type="button">Partager<span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg></span></button>
+  <a class="btn dark" href="./">Voir ma page<span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+</div>
+
+<p class="astuce">Pour garder cette carte comme une appli : touchez « Partager » puis « Sur l'écran d'accueil » (iPhone), ou le menu ⋮ puis « Ajouter à l'écran d'accueil » (Android).</p>
+
+<script src="qr.js"></script>
+<script>
+  // Adresse de la page d'infos (index.html), dans le même dossier que cette carte.
+  // Elle se calcule toute seule : pas besoin de la changer.
+  var adressePage = new URL("./", location.href).href;
+
+  // Dessine le QR code (noir sur blanc).
+  document.getElementById("qr").innerHTML = QR.svg(adressePage, "#0B0C0F", "#FFFFFF");
+
+  // Boutons "Partager" : partage du téléphone (WhatsApp, SMS...), sinon copie du lien.
+  function partager(btn){
+    if (navigator.share) {
+      navigator.share({ title: "Fanta BATHILY épse KONATÉ", text: "Mes coordonnées :", url: adressePage }).catch(function(){});
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(adressePage).then(function(){ btn.firstChild.textContent = "Lien copié "; });
+    }
+  }
+  document.getElementById("partager").addEventListener("click", function(){ partager(this); });
+  document.getElementById("partagerHaut").addEventListener("click", function(){ partager(this); });
+</script>
+</body>
+</html>
