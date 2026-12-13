@@ -1,5 +1,5 @@
 // Garde la carte dans le téléphone pour qu'elle s'ouvre même sans connexion
-const CACHE = 'carte-fanta-v1';
+const CACHE = 'carte-fanta-v2';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
